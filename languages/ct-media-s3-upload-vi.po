@@ -2,8 +2,8 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: CT Media S3 Upload 1.7.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ct-media-s3-upload\n"
+"Project-Id-Version: CT Media S3 Upload 2.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/congtoan/ct-media-s3-upload/issues\n"
 "Last-Translator: Cong Toan <10488568+congtoan@users.noreply.github.com>\n"
 "Language-Team: Vietnamese\n"
 "MIME-Version: 1.0\n"
@@ -11,10 +11,9 @@ msgstr ""
 "Language: vi\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-26T13:27:34+07:00\n"
-"PO-Revision-Date: 2026-11-26 14:00+0700\n"
-"X-Generator: WP-CLI 2.8.1\n"
+"PO-Revision-Date: 2026-11-29 09:19+0700\n"
 "X-Domain: ct-media-s3-upload\n"
+
 
 #. Plugin Name of the plugin
 msgid "CT Media S3 Upload"
@@ -25,8 +24,8 @@ msgid "https://github.com/congtoan/ct-media-s3-upload"
 msgstr "https://github.com/congtoan/ct-media-s3-upload"
 
 #. Description of the plugin
-msgid "Mirrors every WordPress media upload (original + all thumbnail sizes) to an extra S3-compatible bucket (e.g. Linode Object Storage) and deletes it there when the attachment is deleted. Works alongside Media Cloud or on its own. Does not change the database."
-msgstr "Sao chép mọi file media upload lên WordPress (file gốc và mọi kích thước thumbnail) sang một bucket S3 tương thích khác (ví dụ Linode Object Storage), và xóa ở đó khi xóa attachment. Dùng cùng Media Cloud hoặc chạy độc lập. Không thay đổi database."
+msgid "Mirrors every WordPress media upload (original + all thumbnail sizes) to one or more S3-compatible buckets (e.g. Linode Object Storage) and deletes it there when the attachment is deleted. Buckets are managed in the dashboard. Works alongside Media Cloud or on its own. Does not change attachment data."
+msgstr "Sao chép mọi file media upload lên WordPress (file gốc và mọi kích thước thumbnail) sang một hoặc nhiều bucket S3 tương thích (ví dụ Linode Object Storage), và xóa ở đó khi xóa attachment. Quản lý bucket ngay trên dashboard. Dùng cùng Media Cloud hoặc chạy độc lập. Không thay đổi dữ liệu attachment."
 
 #. Author of the plugin
 msgid "Cong Toan"
@@ -36,11 +35,332 @@ msgstr "Cong Toan"
 msgid "https://github.com/congtoan"
 msgstr "https://github.com/congtoan"
 
-#: media-s3-upload.php:78
-msgid "vendor/autoload.php not found. Run \"composer install\" in the plugin folder, or install the release zip that includes vendor/."
-msgstr "Không tìm thấy vendor/autoload.php. Chạy \"composer install\" trong thư mục plugin, hoặc cài bản zip release có sẵn thư mục vendor/."
+#: includes/class-ct-media-s3-admin.php:44
+#: includes/class-ct-media-s3-admin.php:127
+msgid "Media S3 Buckets"
+msgstr "Media S3 Buckets"
 
-#. translators: %s: comma-separated list of missing constants, e.g. CT_MEDIA_S3_BUCKET.
-#: media-s3-upload.php:81
-msgid "Configuration incomplete, missing: %s. Define the CT_MEDIA_S3_* constants in wp-config.php (see README)."
-msgstr "Cấu hình chưa đủ, thiếu: %s. Khai báo các hằng số CT_MEDIA_S3_* trong wp-config.php (xem README)."
+#: includes/class-ct-media-s3-admin.php:51
+msgid "Buckets"
+msgstr "Bucket"
+
+#: includes/class-ct-media-s3-admin.php:67
+#: includes/class-ct-media-s3-admin.php:128
+#: includes/class-ct-media-s3-admin.php:237
+msgid "Add bucket"
+msgstr "Thêm bucket"
+
+#: includes/class-ct-media-s3-admin.php:68
+msgid "Edit bucket"
+msgstr "Sửa bucket"
+
+#: includes/class-ct-media-s3-admin.php:69
+msgid "Testing connection…"
+msgstr "Đang kiểm tra kết nối…"
+
+#: includes/class-ct-media-s3-admin.php:70
+msgid "Connection OK. You can save this bucket."
+msgstr "Kết nối thành công. Bạn có thể lưu bucket này."
+
+#: includes/class-ct-media-s3-admin.php:71
+msgid "Connection failed. Fix the settings and test again."
+msgstr "Kết nối thất bại. Sửa thông tin rồi kiểm tra lại."
+
+#: includes/class-ct-media-s3-admin.php:72
+msgid "Testing again and saving…"
+msgstr "Đang kiểm tra lại và lưu…"
+
+#: includes/class-ct-media-s3-admin.php:73
+msgid "Settings changed: test the connection again before saving."
+msgstr "Thông tin đã thay đổi: hãy kiểm tra kết nối lại trước khi lưu."
+
+#: includes/class-ct-media-s3-admin.php:74
+msgid "Leave empty to keep the saved secret key"
+msgstr "Để trống để giữ secret key đã lưu"
+
+#: includes/class-ct-media-s3-admin.php:75
+msgid "Remove this bucket from the list? Files already in the bucket are NOT deleted."
+msgstr "Xóa bucket này khỏi danh sách? Các file đã có trên bucket KHÔNG bị xóa."
+
+#: includes/class-ct-media-s3-admin.php:76
+msgid "Request failed:"
+msgstr "Yêu cầu bị lỗi:"
+
+#. translators: %s: human readable time difference, e.g. "5 mins"
+#: includes/class-ct-media-s3-admin.php:110
+msgid "%s ago"
+msgstr "%s trước"
+
+#: includes/class-ct-media-s3-admin.php:115
+msgid "Sorry, you are not allowed to access this page."
+msgstr "Bạn không có quyền truy cập trang này."
+
+#: includes/class-ct-media-s3-admin.php:132
+msgid "Every new upload (original file + all thumbnail sizes) is copied to each enabled bucket, using the same path as inside wp-content/uploads (plus the bucket prefix, if any). Overwriting a file uploads it again; deleting an attachment deletes its files in the buckets that have \"Delete objects\" on. Media uploaded earlier is not copied."
+msgstr "Mỗi file upload mới (file gốc và mọi kích thước thumbnail) được chép lên từng bucket đang bật, với đường dẫn giống trong wp-content/uploads (cộng thêm prefix của bucket, nếu có). Ghi đè file thì file được upload lại; xóa attachment thì file bị xóa ở các bucket bật \"Xóa object\". Media upload trước đó không được chép."
+
+#. translators: 1: bucket name, 2: endpoint
+#: includes/class-ct-media-s3-admin.php:138
+msgid "Media Cloud uploads to %1$s at %2$s itself; do not add that bucket here."
+msgstr "Media Cloud đã tự upload lên %1$s tại %2$s; đừng thêm bucket đó vào đây."
+
+#: includes/class-ct-media-s3-admin.php:146
+#: includes/class-ct-media-s3-admin.php:242
+msgid "Name"
+msgstr "Tên"
+
+#: includes/class-ct-media-s3-admin.php:147
+msgid "Endpoint / bucket"
+msgstr "Endpoint / bucket"
+
+#: includes/class-ct-media-s3-admin.php:148
+#: includes/class-ct-media-s3-admin.php:276
+msgid "Prefix"
+msgstr "Prefix"
+
+#: includes/class-ct-media-s3-admin.php:150
+#: includes/class-ct-media-s3-admin.php:289
+msgid "Sites"
+msgstr "Site"
+
+#: includes/class-ct-media-s3-admin.php:152
+msgid "Status"
+msgstr "Trạng thái"
+
+#: includes/class-ct-media-s3-admin.php:153
+msgid "Last activity"
+msgstr "Hoạt động gần nhất"
+
+#: includes/class-ct-media-s3-admin.php:154
+msgid "Actions"
+msgstr "Thao tác"
+
+#: includes/class-ct-media-s3-admin.php:159
+msgid "No bucket yet. Click \"Add bucket\"."
+msgstr "Chưa có bucket nào. Bấm \"Thêm bucket\"."
+
+#: includes/class-ct-media-s3-admin.php:183
+msgid "imported from the 1.x configuration"
+msgstr "nhập từ cấu hình bản 1.x"
+
+#: includes/class-ct-media-s3-admin.php:189
+msgid "bucket default"
+msgstr "mặc định của bucket"
+
+#: includes/class-ct-media-s3-admin.php:196
+#: includes/class-ct-media-s3-admin.php:291
+msgid "All sites"
+msgstr "Mọi site"
+
+#: includes/class-ct-media-s3-admin.php:207
+msgid "Enabled"
+msgstr "Đang bật"
+
+#: includes/class-ct-media-s3-admin.php:209
+msgid "Disabled"
+msgstr "Đang tắt"
+
+#: includes/class-ct-media-s3-admin.php:211
+msgid "Delete objects: on"
+msgstr "Xóa object: bật"
+
+#: includes/class-ct-media-s3-admin.php:211
+msgid "Delete objects: off"
+msgstr "Xóa object: tắt"
+
+#: includes/class-ct-media-s3-admin.php:213
+msgid "Secret key cannot be decrypted, edit and enter it again"
+msgstr "Không giải mã được secret key, hãy sửa và nhập lại"
+
+#: includes/class-ct-media-s3-admin.php:217
+msgid "OK:"
+msgstr "OK:"
+
+#: includes/class-ct-media-s3-admin.php:220
+msgid "Error:"
+msgstr "Lỗi:"
+
+#: includes/class-ct-media-s3-admin.php:225
+msgid "Edit"
+msgstr "Sửa"
+
+#: includes/class-ct-media-s3-admin.php:227
+msgid "Disable"
+msgstr "Tắt"
+
+#: includes/class-ct-media-s3-admin.php:227
+msgid "Enable"
+msgstr "Bật"
+
+#: includes/class-ct-media-s3-admin.php:229
+msgid "Delete"
+msgstr "Xóa"
+
+#: includes/class-ct-media-s3-admin.php:244
+msgid "Optional, shown in this list and in the logs."
+msgstr "Không bắt buộc, hiển thị trong danh sách và trong log."
+
+#: includes/class-ct-media-s3-admin.php:247
+msgid "Endpoint"
+msgstr "Endpoint"
+
+#: includes/class-ct-media-s3-admin.php:251
+msgid "Region"
+msgstr "Region"
+
+#: includes/class-ct-media-s3-admin.php:255
+msgid "Bucket"
+msgstr "Bucket"
+
+#: includes/class-ct-media-s3-admin.php:259
+msgid "Access key"
+msgstr "Access key"
+
+#: includes/class-ct-media-s3-admin.php:263
+msgid "Secret key"
+msgstr "Secret key"
+
+#: includes/class-ct-media-s3-admin.php:265
+msgid "Stored encrypted. Never shown again after saving."
+msgstr "Được lưu mã hóa. Không hiển thị lại sau khi lưu."
+
+#: includes/class-ct-media-s3-admin.php:268
+msgid "ACL"
+msgstr "ACL"
+
+#: includes/class-ct-media-s3-admin.php:272
+msgid "bucket default (no ACL header, e.g. Cloudflare R2)"
+msgstr "mặc định của bucket (không gửi ACL, ví dụ Cloudflare R2)"
+
+#: includes/class-ct-media-s3-admin.php:278
+msgid "Optional folder inside the bucket. Empty = same keys as wp-content/uploads (required when a CDN expects identical paths)."
+msgstr "Thư mục con trong bucket, không bắt buộc. Để trống = key giống hệt wp-content/uploads (bắt buộc khi CDN cần đường dẫn giống nhau)."
+
+#: includes/class-ct-media-s3-admin.php:281
+msgid "Options"
+msgstr "Tùy chọn"
+
+#: includes/class-ct-media-s3-admin.php:283
+msgid "Path-style endpoint (Linode, MinIO…)"
+msgstr "Endpoint kiểu path-style (Linode, MinIO…)"
+
+#: includes/class-ct-media-s3-admin.php:284
+msgid "Delete objects in this bucket when an attachment is deleted"
+msgstr "Xóa object trên bucket này khi xóa attachment"
+
+#: includes/class-ct-media-s3-admin.php:292
+msgid "Only these sites:"
+msgstr "Chỉ các site sau:"
+
+#: includes/class-ct-media-s3-admin.php:298
+msgid "plugin not active on this site"
+msgstr "plugin chưa bật ở site này"
+
+#: includes/class-ct-media-s3-admin.php:303
+msgid "The plugin must also be active on a site for its uploads to be copied."
+msgstr "Plugin cũng phải được bật ở site đó thì file upload của site mới được chép."
+
+#: includes/class-ct-media-s3-admin.php:312
+msgid "Test connection"
+msgstr "Kiểm tra kết nối"
+
+#: includes/class-ct-media-s3-admin.php:313
+msgid "Save bucket"
+msgstr "Lưu bucket"
+
+#: includes/class-ct-media-s3-admin.php:314
+msgid "Cancel"
+msgstr "Hủy"
+
+#: includes/class-ct-media-s3-admin.php:316
+msgid "The test checks access to the bucket, writes a small file in .ct-media-s3-test/ and deletes it. Save is enabled only after a successful test."
+msgstr "Bước kiểm tra sẽ thử truy cập bucket, ghi một file nhỏ vào .ct-media-s3-test/ rồi xóa đi. Chỉ lưu được sau khi kiểm tra thành công."
+
+#: includes/class-ct-media-s3-admin.php:329
+msgid "Permission denied."
+msgstr "Không có quyền."
+
+#: includes/class-ct-media-s3-admin.php:332
+msgid "Security check failed. Reload the page."
+msgstr "Kiểm tra bảo mật thất bại. Hãy tải lại trang."
+
+#: includes/class-ct-media-s3-admin.php:344
+#: includes/class-ct-media-s3-admin.php:379
+#: includes/class-ct-media-s3-admin.php:391
+msgid "Bucket not found. Reload the page."
+msgstr "Không tìm thấy bucket. Hãy tải lại trang."
+
+#: includes/class-ct-media-s3-admin.php:369
+msgid "Connection test failed, bucket not saved."
+msgstr "Kiểm tra kết nối thất bại, bucket chưa được lưu."
+
+#: includes/class-ct-media-s3-buckets.php:231
+msgid "The stored secret key cannot be decrypted (the WordPress salts may have changed). Enter the secret key again."
+msgstr "Không giải mã được secret key đã lưu (có thể salt của WordPress đã đổi). Hãy nhập lại secret key."
+
+#: includes/class-ct-media-s3-buckets.php:243
+msgid "Endpoint must be a URL, e.g. https://us-ord-1.linodeobjects.com"
+msgstr "Endpoint phải là URL, ví dụ https://us-ord-1.linodeobjects.com"
+
+#: includes/class-ct-media-s3-buckets.php:246
+msgid "Region is required (e.g. us-ord-1, us-east-1, auto)."
+msgstr "Cần nhập region (ví dụ us-ord-1, us-east-1, auto)."
+
+#: includes/class-ct-media-s3-buckets.php:249
+msgid "Bucket name is invalid (3-63 characters: lowercase letters, digits, dots, hyphens)."
+msgstr "Tên bucket không hợp lệ (3-63 ký tự: chữ thường, số, dấu chấm, dấu gạch ngang)."
+
+#: includes/class-ct-media-s3-buckets.php:252
+msgid "Access key and secret key are required."
+msgstr "Cần nhập access key và secret key."
+
+#: includes/class-ct-media-s3-buckets.php:255
+msgid "Invalid ACL."
+msgstr "ACL không hợp lệ."
+
+#: includes/class-ct-media-s3-buckets.php:258
+msgid "Prefix may only contain letters, digits, dots, hyphens, underscores and slashes."
+msgstr "Prefix chỉ được chứa chữ, số, dấu chấm, gạch ngang, gạch dưới và dấu /."
+
+#: includes/class-ct-media-s3-buckets.php:261
+msgid "Select at least one site, or choose \"All sites\"."
+msgstr "Chọn ít nhất một site, hoặc chọn \"Mọi site\"."
+
+#. translators: %s: label of the existing bucket
+#: includes/class-ct-media-s3-buckets.php:274
+msgid "This bucket (same endpoint, bucket and prefix) is already in the list: %s"
+msgstr "Bucket này (cùng endpoint, bucket và prefix) đã có trong danh sách: %s"
+
+#: includes/class-ct-media-s3-buckets.php:363
+msgid "Bucket reachable, credentials accepted"
+msgstr "Truy cập được bucket, key hợp lệ"
+
+#. translators: %s: object key
+#: includes/class-ct-media-s3-buckets.php:382
+msgid "Test file written: %s"
+msgstr "Đã ghi file thử: %s"
+
+#: includes/class-ct-media-s3-buckets.php:390
+msgid "Test file deleted"
+msgstr "Đã xóa file thử"
+
+#. translators: %s: object key
+#: includes/class-ct-media-s3-buckets.php:398
+msgid "Could not delete the test file %s. Delete it manually."
+msgstr "Không xóa được file thử %s. Hãy xóa thủ công."
+
+#: includes/class-ct-media-s3-buckets.php:403
+msgid "This is the same bucket Media Cloud already uploads to. Files would be uploaded twice."
+msgstr "Đây chính là bucket Media Cloud đang upload. File sẽ bị upload hai lần."
+
+#: includes/class-ct-media-s3-buckets.php:433
+msgid "access denied: check the access key, secret key and the key permissions for this bucket"
+msgstr "bị từ chối truy cập: kiểm tra access key, secret key và quyền của key với bucket này"
+
+#: includes/class-ct-media-s3-buckets.php:435
+msgid "bucket not found: check the bucket name, endpoint and region"
+msgstr "không tìm thấy bucket: kiểm tra tên bucket, endpoint và region"
+
+#: media-s3-upload.php:46
+msgid "vendor/autoload.php not found. Run \"composer install\" in the plugin folder, or install the release zip that includes vendor/."
+msgstr "Không tìm thấy vendor/autoload.php. Chạy \"composer install\" trong thư mục plugin, hoặc cài bản zip release có sẵn vendor/."

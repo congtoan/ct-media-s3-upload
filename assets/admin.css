@@ -1,0 +1,12 @@
+.ct-media-s3 .ct-s3-table { margin-top: 12px; }
+.ct-media-s3 .ct-s3-table td { vertical-align: top; }
+.ct-media-s3 .ct-s3-disabled td { opacity: .6; }
+.ct-media-s3 .ct-s3-actions .button { margin: 0 4px 4px 0; }
+.ct-media-s3 .ct-s3-badge { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px; }
+.ct-media-s3 .ct-s3-on { background: #d7f0dd; color: #0a5c1f; }
+.ct-media-s3 .ct-s3-off { background: #eee; color: #555; }
+.ct-media-s3 .ct-s3-err { color: #b32d2e; }
+.ct-media-s3 .ct-s3-card { background: #fff; border: 1px solid #c3c4c7; padding: 4px 20px 12px; margin-top: 20px; max-width: 900px; }
+.ct-media-s3 .ct-s3-sites { margin: 6px 0 0 24px; max-height: 220px; overflow: auto; }
+.ct-media-s3 .ct-s3-result { margin: 8px 0; }
+.ct-media-s3 .ct-s3-result ul { margin: 0 0 8px 0; }

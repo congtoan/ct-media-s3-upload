@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: CT Media S3 Upload 1.7.0\n"
+"Project-Id-Version: CT Media S3 Upload 2.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ct-media-s3-upload\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-26T13:27:34+07:00\n"
+"POT-Creation-Date: 2026-11-29T09:18:26+07:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.8.1\n"
 "X-Domain: ct-media-s3-upload\n"
@@ -23,7 +23,7 @@ msgid "https://github.com/congtoan/ct-media-s3-upload"
 msgstr ""
 
 #. Description of the plugin
-msgid "Mirrors every WordPress media upload (original + all thumbnail sizes) to an extra S3-compatible bucket (e.g. Linode Object Storage) and deletes it there when the attachment is deleted. Works alongside Media Cloud or on its own. Does not change the database."
+msgid "Mirrors every WordPress media upload (original + all thumbnail sizes) to one or more S3-compatible buckets (e.g. Linode Object Storage) and deletes it there when the attachment is deleted. Buckets are managed in the dashboard. Works alongside Media Cloud or on its own. Does not change attachment data."
 msgstr ""
 
 #. Author of the plugin
@@ -34,11 +34,332 @@ msgstr ""
 msgid "https://github.com/congtoan"
 msgstr ""
 
-#: media-s3-upload.php:78
-msgid "vendor/autoload.php not found. Run \"composer install\" in the plugin folder, or install the release zip that includes vendor/."
+#: includes/class-ct-media-s3-admin.php:44
+#: includes/class-ct-media-s3-admin.php:127
+msgid "Media S3 Buckets"
 msgstr ""
 
-#. translators: %s: comma-separated list of missing constants, e.g. CT_MEDIA_S3_BUCKET.
-#: media-s3-upload.php:81
-msgid "Configuration incomplete, missing: %s. Define the CT_MEDIA_S3_* constants in wp-config.php (see README)."
+#: includes/class-ct-media-s3-admin.php:51
+msgid "Buckets"
+msgstr ""
+
+#: includes/class-ct-media-s3-admin.php:67
+#: includes/class-ct-media-s3-admin.php:128
+#: includes/class-ct-media-s3-admin.php:237
+msgid "Add bucket"
+msgstr ""
+
+#: includes/class-ct-media-s3-admin.php:68
+msgid "Edit bucket"
+msgstr ""
+
+#: includes/class-ct-media-s3-admin.php:69
+msgid "Testing connection…"
+msgstr ""
+
+#: includes/class-ct-media-s3-admin.php:70
+msgid "Connection OK. You can save this bucket."
+msgstr ""
+
+#: includes/class-ct-media-s3-admin.php:71
+msgid "Connection failed. Fix the settings and test again."
+msgstr ""
+
+#: includes/class-ct-media-s3-admin.php:72
+msgid "Testing again and saving…"
+msgstr ""
+
+#: includes/class-ct-media-s3-admin.php:73
+msgid "Settings changed: test the connection again before saving."
+msgstr ""
+
+#: includes/class-ct-media-s3-admin.php:74
+msgid "Leave empty to keep the saved secret key"
+msgstr ""
+
+#: includes/class-ct-media-s3-admin.php:75
+msgid "Remove this bucket from the list? Files already in the bucket are NOT deleted."
+msgstr ""
+
+#: includes/class-ct-media-s3-admin.php:76
+msgid "Request failed:"
+msgstr ""
+
+#. translators: %s: human readable time difference, e.g. "5 mins"
+#: includes/class-ct-media-s3-admin.php:110
+msgid "%s ago"
+msgstr ""
+
+#: includes/class-ct-media-s3-admin.php:115
+msgid "Sorry, you are not allowed to access this page."
+msgstr ""
+
+#: includes/class-ct-media-s3-admin.php:132
+msgid "Every new upload (original file + all thumbnail sizes) is copied to each enabled bucket, using the same path as inside wp-content/uploads (plus the bucket prefix, if any). Overwriting a file uploads it again; deleting an attachment deletes its files in the buckets that have \"Delete objects\" on. Media uploaded earlier is not copied."
+msgstr ""
+
+#. translators: 1: bucket name, 2: endpoint
+#: includes/class-ct-media-s3-admin.php:138
+msgid "Media Cloud uploads to %1$s at %2$s itself; do not add that bucket here."
+msgstr ""
+
+#: includes/class-ct-media-s3-admin.php:146
+#: includes/class-ct-media-s3-admin.php:242
+msgid "Name"
+msgstr ""
+
+#: includes/class-ct-media-s3-admin.php:147
+msgid "Endpoint / bucket"
+msgstr ""
+
+#: includes/class-ct-media-s3-admin.php:148
+#: includes/class-ct-media-s3-admin.php:276
+msgid "Prefix"
+msgstr ""
+
+#: includes/class-ct-media-s3-admin.php:150
+#: includes/class-ct-media-s3-admin.php:289
+msgid "Sites"
+msgstr ""
+
+#: includes/class-ct-media-s3-admin.php:152
+msgid "Status"
+msgstr ""
+
+#: includes/class-ct-media-s3-admin.php:153
+msgid "Last activity"
+msgstr ""
+
+#: includes/class-ct-media-s3-admin.php:154
+msgid "Actions"
+msgstr ""
+
+#: includes/class-ct-media-s3-admin.php:159
+msgid "No bucket yet. Click \"Add bucket\"."
+msgstr ""
+
+#: includes/class-ct-media-s3-admin.php:183
+msgid "imported from the 1.x configuration"
+msgstr ""
+
+#: includes/class-ct-media-s3-admin.php:189
+msgid "bucket default"
+msgstr ""
+
+#: includes/class-ct-media-s3-admin.php:196
+#: includes/class-ct-media-s3-admin.php:291
+msgid "All sites"
+msgstr ""
+
+#: includes/class-ct-media-s3-admin.php:207
+msgid "Enabled"
+msgstr ""
+
+#: includes/class-ct-media-s3-admin.php:209
+msgid "Disabled"
+msgstr ""
+
+#: includes/class-ct-media-s3-admin.php:211
+msgid "Delete objects: on"
+msgstr ""
+
+#: includes/class-ct-media-s3-admin.php:211
+msgid "Delete objects: off"
+msgstr ""
+
+#: includes/class-ct-media-s3-admin.php:213
+msgid "Secret key cannot be decrypted, edit and enter it again"
+msgstr ""
+
+#: includes/class-ct-media-s3-admin.php:217
+msgid "OK:"
+msgstr ""
+
+#: includes/class-ct-media-s3-admin.php:220
+msgid "Error:"
+msgstr ""
+
+#: includes/class-ct-media-s3-admin.php:225
+msgid "Edit"
+msgstr ""
+
+#: includes/class-ct-media-s3-admin.php:227
+msgid "Disable"
+msgstr ""
+
+#: includes/class-ct-media-s3-admin.php:227
+msgid "Enable"
+msgstr ""
+
+#: includes/class-ct-media-s3-admin.php:229
+msgid "Delete"
+msgstr ""
+
+#: includes/class-ct-media-s3-admin.php:244
+msgid "Optional, shown in this list and in the logs."
+msgstr ""
+
+#: includes/class-ct-media-s3-admin.php:247
+msgid "Endpoint"
+msgstr ""
+
+#: includes/class-ct-media-s3-admin.php:251
+msgid "Region"
+msgstr ""
+
+#: includes/class-ct-media-s3-admin.php:255
+msgid "Bucket"
+msgstr ""
+
+#: includes/class-ct-media-s3-admin.php:259
+msgid "Access key"
+msgstr ""
+
+#: includes/class-ct-media-s3-admin.php:263
+msgid "Secret key"
+msgstr ""
+
+#: includes/class-ct-media-s3-admin.php:265
+msgid "Stored encrypted. Never shown again after saving."
+msgstr ""
+
+#: includes/class-ct-media-s3-admin.php:268
+msgid "ACL"
+msgstr ""
+
+#: includes/class-ct-media-s3-admin.php:272
+msgid "bucket default (no ACL header, e.g. Cloudflare R2)"
+msgstr ""
+
+#: includes/class-ct-media-s3-admin.php:278
+msgid "Optional folder inside the bucket. Empty = same keys as wp-content/uploads (required when a CDN expects identical paths)."
+msgstr ""
+
+#: includes/class-ct-media-s3-admin.php:281
+msgid "Options"
+msgstr ""
+
+#: includes/class-ct-media-s3-admin.php:283
+msgid "Path-style endpoint (Linode, MinIO…)"
+msgstr ""
+
+#: includes/class-ct-media-s3-admin.php:284
+msgid "Delete objects in this bucket when an attachment is deleted"
+msgstr ""
+
+#: includes/class-ct-media-s3-admin.php:292
+msgid "Only these sites:"
+msgstr ""
+
+#: includes/class-ct-media-s3-admin.php:298
+msgid "plugin not active on this site"
+msgstr ""
+
+#: includes/class-ct-media-s3-admin.php:303
+msgid "The plugin must also be active on a site for its uploads to be copied."
+msgstr ""
+
+#: includes/class-ct-media-s3-admin.php:312
+msgid "Test connection"
+msgstr ""
+
+#: includes/class-ct-media-s3-admin.php:313
+msgid "Save bucket"
+msgstr ""
+
+#: includes/class-ct-media-s3-admin.php:314
+msgid "Cancel"
+msgstr ""
+
+#: includes/class-ct-media-s3-admin.php:316
+msgid "The test checks access to the bucket, writes a small file in .ct-media-s3-test/ and deletes it. Save is enabled only after a successful test."
+msgstr ""
+
+#: includes/class-ct-media-s3-admin.php:329
+msgid "Permission denied."
+msgstr ""
+
+#: includes/class-ct-media-s3-admin.php:332
+msgid "Security check failed. Reload the page."
+msgstr ""
+
+#: includes/class-ct-media-s3-admin.php:344
+#: includes/class-ct-media-s3-admin.php:379
+#: includes/class-ct-media-s3-admin.php:391
+msgid "Bucket not found. Reload the page."
+msgstr ""
+
+#: includes/class-ct-media-s3-admin.php:369
+msgid "Connection test failed, bucket not saved."
+msgstr ""
+
+#: includes/class-ct-media-s3-buckets.php:231
+msgid "The stored secret key cannot be decrypted (the WordPress salts may have changed). Enter the secret key again."
+msgstr ""
+
+#: includes/class-ct-media-s3-buckets.php:243
+msgid "Endpoint must be a URL, e.g. https://us-ord-1.linodeobjects.com"
+msgstr ""
+
+#: includes/class-ct-media-s3-buckets.php:246
+msgid "Region is required (e.g. us-ord-1, us-east-1, auto)."
+msgstr ""
+
+#: includes/class-ct-media-s3-buckets.php:249
+msgid "Bucket name is invalid (3-63 characters: lowercase letters, digits, dots, hyphens)."
+msgstr ""
+
+#: includes/class-ct-media-s3-buckets.php:252
+msgid "Access key and secret key are required."
+msgstr ""
+
+#: includes/class-ct-media-s3-buckets.php:255
+msgid "Invalid ACL."
+msgstr ""
+
+#: includes/class-ct-media-s3-buckets.php:258
+msgid "Prefix may only contain letters, digits, dots, hyphens, underscores and slashes."
+msgstr ""
+
+#: includes/class-ct-media-s3-buckets.php:261
+msgid "Select at least one site, or choose \"All sites\"."
+msgstr ""
+
+#. translators: %s: label of the existing bucket
+#: includes/class-ct-media-s3-buckets.php:274
+msgid "This bucket (same endpoint, bucket and prefix) is already in the list: %s"
+msgstr ""
+
+#: includes/class-ct-media-s3-buckets.php:363
+msgid "Bucket reachable, credentials accepted"
+msgstr ""
+
+#. translators: %s: object key
+#: includes/class-ct-media-s3-buckets.php:382
+msgid "Test file written: %s"
+msgstr ""
+
+#: includes/class-ct-media-s3-buckets.php:390
+msgid "Test file deleted"
+msgstr ""
+
+#. translators: %s: object key
+#: includes/class-ct-media-s3-buckets.php:398
+msgid "Could not delete the test file %s. Delete it manually."
+msgstr ""
+
+#: includes/class-ct-media-s3-buckets.php:403
+msgid "This is the same bucket Media Cloud already uploads to. Files would be uploaded twice."
+msgstr ""
+
+#: includes/class-ct-media-s3-buckets.php:433
+msgid "access denied: check the access key, secret key and the key permissions for this bucket"
+msgstr ""
+
+#: includes/class-ct-media-s3-buckets.php:435
+msgid "bucket not found: check the bucket name, endpoint and region"
+msgstr ""
+
+#: media-s3-upload.php:46
+msgid "vendor/autoload.php not found. Run \"composer install\" in the plugin folder, or install the release zip that includes vendor/."
 msgstr ""

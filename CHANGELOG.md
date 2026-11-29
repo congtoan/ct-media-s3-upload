@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.0.0 – 2026-11-29
+- **Several buckets.** New dashboard page *Media S3 Buckets* (Network Admin → Settings on multisite, Settings on single sites): add, edit, enable/disable and remove buckets.
+- **Connection test before saving**: HeadBucket + write and delete a test file; Save is enabled only after a successful test and the server tests again on save.
+- Per-bucket options: name, ACL (incl. bucket default for R2), prefix, path-style, delete objects on/off, sites (multisite).
+- Secrets stored encrypted (libsodium, key derived from the WordPress AUTH salt).
+- Uploads/deletes to all buckets run in parallel (timeouts: connect 10 s, request 120 s); one failing bucket does not block the others. Last success/error per bucket shown in the list.
+- The 1.x bucket (`CT_MEDIA_S3_*` constants or `config-s3.php`) is imported automatically, once.
+- Content-Type taken from the file extension (WordPress MIME list), falling back to `mime_content_type()`.
+- Log lines include the bucket name: `S3 Upload Success [Name]: key`.
+- Vietnamese translation updated.
+
 ## 1.7.0 – 2026-11-26
 - Configuration can be defined with `CT_MEDIA_S3_*` constants in `wp-config.php` (recommended). Legacy `config-s3.php` still supported.
 - Optional `CT_MEDIA_S3_ACL` and `CT_MEDIA_S3_PATH_STYLE`.

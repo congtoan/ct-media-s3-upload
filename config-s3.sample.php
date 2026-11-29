@@ -1,10 +1,9 @@
 <?php
 /**
- * LEGACY configuration file (still supported).
- * Recommended: define the CT_MEDIA_S3_* constants in wp-config.php instead (see README.md),
- * so your keys are not stored inside the plugin folder and survive plugin updates.
- *
- * To use this file: copy it to config-s3.php (which is git-ignored) and fill in your values.
+ * LEGACY (1.x) configuration file.
+ * Since 2.0 buckets are managed in the dashboard (Settings → Media S3 Buckets).
+ * On the first run of 2.x, a bucket found here (or in CT_MEDIA_S3_* constants in wp-config.php)
+ * is imported into the bucket list once. After that this file is ignored and can be deleted.
  */
 
 define( 'S3_ENDPOINT',   'https://us-ord-1.linodeobjects.com' ); // S3-compatible endpoint
