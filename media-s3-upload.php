@@ -65,7 +65,9 @@ require_once __DIR__ . '/includes/class-ct-media-s3-buckets.php';
 require_once __DIR__ . '/includes/class-ct-media-s3-sync.php';
 
 // Import the 1.x bucket (wp-config constants / config-s3.php) once.
-CT_Media_S3_Buckets::maybe_import_legacy();
+// Must wait for plugins_loaded: encryption uses wp_salt() from pluggable.php,
+// which WordPress loads only after all plugin files are included.
+add_action( 'plugins_loaded', [ 'CT_Media_S3_Buckets', 'maybe_import_legacy' ], 1 );
 
 new CT_Media_S3_Sync();
 
