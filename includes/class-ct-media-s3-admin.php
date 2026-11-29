@@ -14,11 +14,14 @@ class CT_Media_S3_Admin {
 	const SLUG  = 'ct-media-s3-buckets';
 	const NONCE = 'ct_media_s3_admin';
 
-	private $hook = '';
+	private $hook      = '';
+	private $site_hook = '';
 
 	public function __construct() {
 		if ( is_multisite() ) {
 			add_action( 'network_admin_menu', [ $this, 'menu' ] );
+			// Read-only view in each site's Settings menu.
+			add_action( 'admin_menu', [ $this, 'site_menu' ] );
 		} else {
 			add_action( 'admin_menu', [ $this, 'menu' ] );
 		}
@@ -46,18 +49,33 @@ class CT_Media_S3_Admin {
 		$this->hook = add_submenu_page( $parent, $title, $title, self::capability(), self::SLUG, [ $this, 'render' ] );
 	}
 
+	/** Multisite: read-only page under each site's Settings. */
+	public function site_menu() {
+		$title           = __( 'Media S3 Buckets', 'ct-media-s3-upload' );
+		$this->site_hook = add_options_page( $title, $title, 'manage_options', self::SLUG, [ $this, 'render_site' ] );
+	}
+
 	public function action_links( $links ) {
 		if ( current_user_can( self::capability() ) ) {
-			array_unshift( $links, '<a href="' . esc_url( self::page_url() ) . '">' . esc_html__( 'Buckets', 'ct-media-s3-upload' ) . '</a>' );
+			$url = self::page_url();
+		} elseif ( is_multisite() && current_user_can( 'manage_options' ) ) {
+			$url = admin_url( 'options-general.php?page=' . self::SLUG );
+		} else {
+			return $links;
 		}
+		array_unshift( $links, '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Buckets', 'ct-media-s3-upload' ) . '</a>' );
 		return $links;
 	}
 
 	public function assets( $hook ) {
+		$url = plugins_url( 'assets/', CT_MEDIA_S3_FILE );
+		if ( $this->site_hook && $hook === $this->site_hook ) {
+			wp_enqueue_style( 'ct-media-s3-admin', $url . 'admin.css', [], CT_MEDIA_S3_VERSION );
+			return;
+		}
 		if ( ! $this->hook || $hook !== $this->hook ) {
 			return;
 		}
-		$url = plugins_url( 'assets/', CT_MEDIA_S3_FILE );
 		wp_enqueue_style( 'ct-media-s3-admin', $url . 'admin.css', [], CT_MEDIA_S3_VERSION );
 		wp_enqueue_script( 'ct-media-s3-admin', $url . 'admin.js', [ 'jquery' ], CT_MEDIA_S3_VERSION, true );
 		wp_localize_script( 'ct-media-s3-admin', 'ctMediaS3', [
@@ -110,10 +128,18 @@ class CT_Media_S3_Admin {
 		return sprintf( __( '%s ago', 'ct-media-s3-upload' ), human_time_diff( $ts ) );
 	}
 
-	public function render() {
-		if ( ! current_user_can( self::capability() ) ) {
+	public function render_site() {
+		$this->render( true );
+	}
+
+	/**
+	 * @param bool $readonly true = site view on multisite (no forms, no actions)
+	 */
+	public function render( $readonly = false ) {
+		if ( ! current_user_can( $readonly ? 'manage_options' : self::capability() ) ) {
 			wp_die( esc_html__( 'Sorry, you are not allowed to access this page.', 'ct-media-s3-upload' ) );
 		}
+		$this_blog = get_current_blog_id();
 		$buckets = CT_Media_S3_Buckets::all();
 		$status  = CT_Media_S3_Buckets::all_status();
 		$sites   = self::sites();
@@ -125,8 +151,23 @@ class CT_Media_S3_Admin {
 		?>
 		<div class="wrap ct-media-s3">
 			<h1 class="wp-heading-inline"><?php esc_html_e( 'Media S3 Buckets', 'ct-media-s3-upload' ); ?></h1>
-			<button type="button" class="page-title-action" id="ct-s3-add"><?php esc_html_e( 'Add bucket', 'ct-media-s3-upload' ); ?></button>
+			<?php if ( ! $readonly ) : ?>
+				<button type="button" class="page-title-action" id="ct-s3-add"><?php esc_html_e( 'Add bucket', 'ct-media-s3-upload' ); ?></button>
+			<?php elseif ( current_user_can( 'manage_network_options' ) ) : ?>
+				<a class="page-title-action" href="<?php echo esc_url( network_admin_url( 'settings.php?page=' . self::SLUG ) ); ?>"><?php esc_html_e( 'Edit in Network Admin', 'ct-media-s3-upload' ); ?></a>
+			<?php endif; ?>
 			<hr class="wp-header-end">
+
+			<?php if ( $readonly ) : ?>
+				<div class="notice notice-info inline">
+					<p>
+						<?php esc_html_e( 'Read-only view. Buckets are shared by all sites of the network and are managed by network administrators.', 'ct-media-s3-upload' ); ?>
+						<?php if ( current_user_can( 'manage_network_options' ) ) : ?>
+							<a href="<?php echo esc_url( network_admin_url( 'settings.php?page=' . self::SLUG ) ); ?>"><?php esc_html_e( 'Add or edit buckets in Network Admin → Settings → Media S3 Buckets', 'ct-media-s3-upload' ); ?></a>
+						<?php endif; ?>
+					</p>
+				</div>
+			<?php endif; ?>
 
 			<p class="description">
 				<?php esc_html_e( 'Every new upload (original file + all thumbnail sizes) is copied to each enabled bucket, using the same path as inside wp-content/uploads (plus the bucket prefix, if any). Overwriting a file uploads it again; deleting an attachment deletes its files in the buckets that have "Delete objects" on. Media uploaded earlier is not copied.', 'ct-media-s3-upload' ); ?>
@@ -151,12 +192,14 @@ class CT_Media_S3_Admin {
 					<?php endif; ?>
 					<th><?php esc_html_e( 'Status', 'ct-media-s3-upload' ); ?></th>
 					<th><?php esc_html_e( 'Last activity', 'ct-media-s3-upload' ); ?></th>
-					<th><?php esc_html_e( 'Actions', 'ct-media-s3-upload' ); ?></th>
+					<?php if ( ! $readonly ) : ?>
+						<th><?php esc_html_e( 'Actions', 'ct-media-s3-upload' ); ?></th>
+					<?php endif; ?>
 				</tr>
 				</thead>
 				<tbody>
 				<?php if ( ! $buckets ) : ?>
-					<tr><td colspan="7"><?php esc_html_e( 'No bucket yet. Click "Add bucket".', 'ct-media-s3-upload' ); ?></td></tr>
+					<tr><td colspan="7"><?php echo $readonly ? esc_html__( 'No bucket yet.', 'ct-media-s3-upload' ) : esc_html__( 'No bucket yet. Click "Add bucket".', 'ct-media-s3-upload' ); ?></td></tr>
 				<?php endif; ?>
 				<?php
 				foreach ( $buckets as $id => $b ) :
@@ -199,6 +242,12 @@ class CT_Media_S3_Admin {
 										return isset( $names[ $sid ] ) ? $names[ $sid ] : '#' . $sid;
 									}, (array) $b['sites'] ) ) );
 								}
+								if ( $readonly ) {
+									$applies = $b['sites'] === 'all' || in_array( $this_blog, array_map( 'intval', (array) $b['sites'] ), true );
+									echo '<br>' . ( $applies && $b['enabled']
+										? '<span class="ct-s3-badge ct-s3-on">' . esc_html__( 'Used by this site', 'ct-media-s3-upload' ) . '</span>'
+										: '<span class="ct-s3-badge ct-s3-off">' . esc_html__( 'Not used by this site', 'ct-media-s3-upload' ) . '</span>' );
+								}
 								?>
 							</td>
 						<?php endif; ?>
@@ -210,7 +259,7 @@ class CT_Media_S3_Admin {
 							<?php endif; ?>
 							<br><span class="description"><?php echo $b['delete_objects'] ? esc_html__( 'Delete objects: on', 'ct-media-s3-upload' ) : esc_html__( 'Delete objects: off', 'ct-media-s3-upload' ); ?></span>
 							<?php if ( ! $decrypt_ok ) : ?>
-								<br><span class="ct-s3-err"><?php esc_html_e( 'Secret key cannot be decrypted, edit and enter it again', 'ct-media-s3-upload' ); ?></span>
+								<br><span class="ct-s3-err"><?php echo $readonly ? esc_html__( 'Secret key cannot be decrypted', 'ct-media-s3-upload' ) : esc_html__( 'Secret key cannot be decrypted, edit and enter it again', 'ct-media-s3-upload' ); ?></span>
 							<?php endif; ?>
 						</td>
 						<td>
@@ -221,6 +270,7 @@ class CT_Media_S3_Admin {
 								</span>
 							<?php endif; ?>
 						</td>
+						<?php if ( ! $readonly ) : ?>
 						<td class="ct-s3-actions">
 							<button type="button" class="button button-small ct-s3-edit" data-bucket="<?php echo esc_attr( wp_json_encode( $edit ) ); ?>"><?php esc_html_e( 'Edit', 'ct-media-s3-upload' ); ?></button>
 							<button type="button" class="button button-small ct-s3-toggle" data-id="<?php echo esc_attr( $id ); ?>" data-enable="<?php echo $b['enabled'] ? '0' : '1'; ?>">
@@ -228,10 +278,18 @@ class CT_Media_S3_Admin {
 							</button>
 							<button type="button" class="button button-small button-link-delete ct-s3-delete" data-id="<?php echo esc_attr( $id ); ?>"><?php esc_html_e( 'Delete', 'ct-media-s3-upload' ); ?></button>
 						</td>
+						<?php endif; ?>
 					</tr>
 				<?php endforeach; ?>
 				</tbody>
 			</table>
+
+			<?php if ( $readonly ) : ?>
+		</div>
+				<?php
+				return;
+			endif;
+			?>
 
 			<div id="ct-s3-form-wrap" class="ct-s3-card" hidden>
 				<h2 id="ct-s3-form-title"><?php esc_html_e( 'Add bucket', 'ct-media-s3-upload' ); ?></h2>

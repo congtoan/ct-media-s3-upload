@@ -161,7 +161,11 @@ $admin = new CT_Media_S3_Admin();
 ob_start();
 $admin->render();
 $html = ob_get_clean();
-ct_t( 'admin page renders', strpos( $html, 'ct-s3-form' ) !== false && strpos( $html, $cfg['SECRET_KEY'] ) === false && strpos( $html, $broken['secret'] ) === false );
+ob_start();
+$admin->render( true );
+$ro = ob_get_clean();
+ct_t( 'read-only page has no form/actions', strpos( $ro, 'ct-s3-form' ) === false && strpos( $ro, 'ct-s3-delete' ) === false && strpos( $ro, 'ct-s3-badge' ) !== false );
+ct_t( 'admin page renders',strpos( $html, 'ct-s3-form' ) !== false && strpos( $html, $cfg['SECRET_KEY'] ) === false && strpos( $html, $broken['secret'] ) === false );
 
 // Remove the second bucket again
 CT_Media_S3_Buckets::delete( $second['id'] );

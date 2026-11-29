@@ -2,6 +2,7 @@
 
 ## 2.0.0 – 2026-11-29
 - **Several buckets.** New dashboard page *Media S3 Buckets* (Network Admin → Settings on multisite, Settings on single sites): add, edit, enable/disable and remove buckets.
+- Multisite: read-only *Settings → Media S3 Buckets* page in every site where the plugin is active (shows whether each bucket is used by that site, with a link to the network page).
 - **Connection test before saving**: HeadBucket + write and delete a test file; Save is enabled only after a successful test and the server tests again on save.
 - Per-bucket options: name, ACL (incl. bucket default for R2), prefix, path-style, delete objects on/off, sites (multisite).
 - Secrets stored encrypted (libsodium, key derived from the WordPress AUTH salt).

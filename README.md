@@ -24,6 +24,7 @@ Built for sites that already offload media with [Media Cloud](https://wordpress.
    ```
 2. Activate the plugin on each site whose uploads should be copied (or network-activate). On multisite it must at least be active on the **main site**, which hosts the settings page.
 3. Open **Settings → Media S3 Buckets** (multisite: **Network Admin → Settings → Media S3 Buckets**) and add your buckets.
+   On multisite, each site's own **Settings → Media S3 Buckets** shows the same list read-only (with "Used by this site" / "Not used by this site") and links to the network page.
 
 If `vendor/` is missing, the plugin does nothing and shows an admin notice instead of breaking the site.
 

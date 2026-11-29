@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-29T09:18:26+07:00\n"
+"POT-Creation-Date: 2026-11-29T11:46:19+07:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.8.1\n"
 "X-Domain: ct-media-s3-upload\n"
@@ -34,262 +34,291 @@ msgstr ""
 msgid "https://github.com/congtoan"
 msgstr ""
 
-#: includes/class-ct-media-s3-admin.php:44
-#: includes/class-ct-media-s3-admin.php:127
+#: includes/class-ct-media-s3-admin.php:47
+#: includes/class-ct-media-s3-admin.php:54
+#: includes/class-ct-media-s3-admin.php:153
 msgid "Media S3 Buckets"
 msgstr ""
 
-#: includes/class-ct-media-s3-admin.php:51
+#: includes/class-ct-media-s3-admin.php:66
 msgid "Buckets"
 msgstr ""
 
-#: includes/class-ct-media-s3-admin.php:67
-#: includes/class-ct-media-s3-admin.php:128
-#: includes/class-ct-media-s3-admin.php:237
+#: includes/class-ct-media-s3-admin.php:85
+#: includes/class-ct-media-s3-admin.php:155
+#: includes/class-ct-media-s3-admin.php:295
 msgid "Add bucket"
 msgstr ""
 
-#: includes/class-ct-media-s3-admin.php:68
+#: includes/class-ct-media-s3-admin.php:86
 msgid "Edit bucket"
 msgstr ""
 
-#: includes/class-ct-media-s3-admin.php:69
+#: includes/class-ct-media-s3-admin.php:87
 msgid "Testing connection…"
 msgstr ""
 
-#: includes/class-ct-media-s3-admin.php:70
+#: includes/class-ct-media-s3-admin.php:88
 msgid "Connection OK. You can save this bucket."
 msgstr ""
 
-#: includes/class-ct-media-s3-admin.php:71
+#: includes/class-ct-media-s3-admin.php:89
 msgid "Connection failed. Fix the settings and test again."
 msgstr ""
 
-#: includes/class-ct-media-s3-admin.php:72
+#: includes/class-ct-media-s3-admin.php:90
 msgid "Testing again and saving…"
 msgstr ""
 
-#: includes/class-ct-media-s3-admin.php:73
+#: includes/class-ct-media-s3-admin.php:91
 msgid "Settings changed: test the connection again before saving."
 msgstr ""
 
-#: includes/class-ct-media-s3-admin.php:74
+#: includes/class-ct-media-s3-admin.php:92
 msgid "Leave empty to keep the saved secret key"
 msgstr ""
 
-#: includes/class-ct-media-s3-admin.php:75
+#: includes/class-ct-media-s3-admin.php:93
 msgid "Remove this bucket from the list? Files already in the bucket are NOT deleted."
 msgstr ""
 
-#: includes/class-ct-media-s3-admin.php:76
+#: includes/class-ct-media-s3-admin.php:94
 msgid "Request failed:"
 msgstr ""
 
 #. translators: %s: human readable time difference, e.g. "5 mins"
-#: includes/class-ct-media-s3-admin.php:110
+#: includes/class-ct-media-s3-admin.php:128
 msgid "%s ago"
 msgstr ""
 
-#: includes/class-ct-media-s3-admin.php:115
+#: includes/class-ct-media-s3-admin.php:140
 msgid "Sorry, you are not allowed to access this page."
 msgstr ""
 
-#: includes/class-ct-media-s3-admin.php:132
+#: includes/class-ct-media-s3-admin.php:157
+msgid "Edit in Network Admin"
+msgstr ""
+
+#: includes/class-ct-media-s3-admin.php:164
+msgid "Read-only view. Buckets are shared by all sites of the network and are managed by network administrators."
+msgstr ""
+
+#: includes/class-ct-media-s3-admin.php:166
+msgid "Add or edit buckets in Network Admin → Settings → Media S3 Buckets"
+msgstr ""
+
+#: includes/class-ct-media-s3-admin.php:173
 msgid "Every new upload (original file + all thumbnail sizes) is copied to each enabled bucket, using the same path as inside wp-content/uploads (plus the bucket prefix, if any). Overwriting a file uploads it again; deleting an attachment deletes its files in the buckets that have \"Delete objects\" on. Media uploaded earlier is not copied."
 msgstr ""
 
 #. translators: 1: bucket name, 2: endpoint
-#: includes/class-ct-media-s3-admin.php:138
+#: includes/class-ct-media-s3-admin.php:179
 msgid "Media Cloud uploads to %1$s at %2$s itself; do not add that bucket here."
 msgstr ""
 
-#: includes/class-ct-media-s3-admin.php:146
-#: includes/class-ct-media-s3-admin.php:242
+#: includes/class-ct-media-s3-admin.php:187
+#: includes/class-ct-media-s3-admin.php:300
 msgid "Name"
 msgstr ""
 
-#: includes/class-ct-media-s3-admin.php:147
+#: includes/class-ct-media-s3-admin.php:188
 msgid "Endpoint / bucket"
 msgstr ""
 
-#: includes/class-ct-media-s3-admin.php:148
-#: includes/class-ct-media-s3-admin.php:276
+#: includes/class-ct-media-s3-admin.php:189
+#: includes/class-ct-media-s3-admin.php:334
 msgid "Prefix"
 msgstr ""
 
-#: includes/class-ct-media-s3-admin.php:150
-#: includes/class-ct-media-s3-admin.php:289
+#: includes/class-ct-media-s3-admin.php:191
+#: includes/class-ct-media-s3-admin.php:347
 msgid "Sites"
 msgstr ""
 
-#: includes/class-ct-media-s3-admin.php:152
+#: includes/class-ct-media-s3-admin.php:193
 msgid "Status"
 msgstr ""
 
-#: includes/class-ct-media-s3-admin.php:153
+#: includes/class-ct-media-s3-admin.php:194
 msgid "Last activity"
 msgstr ""
 
-#: includes/class-ct-media-s3-admin.php:154
+#: includes/class-ct-media-s3-admin.php:196
 msgid "Actions"
 msgstr ""
 
-#: includes/class-ct-media-s3-admin.php:159
+#: includes/class-ct-media-s3-admin.php:202
+msgid "No bucket yet."
+msgstr ""
+
+#: includes/class-ct-media-s3-admin.php:202
 msgid "No bucket yet. Click \"Add bucket\"."
 msgstr ""
 
-#: includes/class-ct-media-s3-admin.php:183
+#: includes/class-ct-media-s3-admin.php:226
 msgid "imported from the 1.x configuration"
 msgstr ""
 
-#: includes/class-ct-media-s3-admin.php:189
+#: includes/class-ct-media-s3-admin.php:232
 msgid "bucket default"
 msgstr ""
 
-#: includes/class-ct-media-s3-admin.php:196
-#: includes/class-ct-media-s3-admin.php:291
+#: includes/class-ct-media-s3-admin.php:239
+#: includes/class-ct-media-s3-admin.php:349
 msgid "All sites"
 msgstr ""
 
-#: includes/class-ct-media-s3-admin.php:207
+#: includes/class-ct-media-s3-admin.php:248
+msgid "Used by this site"
+msgstr ""
+
+#: includes/class-ct-media-s3-admin.php:249
+msgid "Not used by this site"
+msgstr ""
+
+#: includes/class-ct-media-s3-admin.php:256
 msgid "Enabled"
 msgstr ""
 
-#: includes/class-ct-media-s3-admin.php:209
+#: includes/class-ct-media-s3-admin.php:258
 msgid "Disabled"
 msgstr ""
 
-#: includes/class-ct-media-s3-admin.php:211
+#: includes/class-ct-media-s3-admin.php:260
 msgid "Delete objects: on"
 msgstr ""
 
-#: includes/class-ct-media-s3-admin.php:211
+#: includes/class-ct-media-s3-admin.php:260
 msgid "Delete objects: off"
 msgstr ""
 
-#: includes/class-ct-media-s3-admin.php:213
+#: includes/class-ct-media-s3-admin.php:262
+msgid "Secret key cannot be decrypted"
+msgstr ""
+
+#: includes/class-ct-media-s3-admin.php:262
 msgid "Secret key cannot be decrypted, edit and enter it again"
 msgstr ""
 
-#: includes/class-ct-media-s3-admin.php:217
+#: includes/class-ct-media-s3-admin.php:266
 msgid "OK:"
 msgstr ""
 
-#: includes/class-ct-media-s3-admin.php:220
+#: includes/class-ct-media-s3-admin.php:269
 msgid "Error:"
 msgstr ""
 
-#: includes/class-ct-media-s3-admin.php:225
+#: includes/class-ct-media-s3-admin.php:275
 msgid "Edit"
 msgstr ""
 
-#: includes/class-ct-media-s3-admin.php:227
+#: includes/class-ct-media-s3-admin.php:277
 msgid "Disable"
 msgstr ""
 
-#: includes/class-ct-media-s3-admin.php:227
+#: includes/class-ct-media-s3-admin.php:277
 msgid "Enable"
 msgstr ""
 
-#: includes/class-ct-media-s3-admin.php:229
+#: includes/class-ct-media-s3-admin.php:279
 msgid "Delete"
 msgstr ""
 
-#: includes/class-ct-media-s3-admin.php:244
+#: includes/class-ct-media-s3-admin.php:302
 msgid "Optional, shown in this list and in the logs."
 msgstr ""
 
-#: includes/class-ct-media-s3-admin.php:247
+#: includes/class-ct-media-s3-admin.php:305
 msgid "Endpoint"
 msgstr ""
 
-#: includes/class-ct-media-s3-admin.php:251
+#: includes/class-ct-media-s3-admin.php:309
 msgid "Region"
 msgstr ""
 
-#: includes/class-ct-media-s3-admin.php:255
+#: includes/class-ct-media-s3-admin.php:313
 msgid "Bucket"
 msgstr ""
 
-#: includes/class-ct-media-s3-admin.php:259
+#: includes/class-ct-media-s3-admin.php:317
 msgid "Access key"
 msgstr ""
 
-#: includes/class-ct-media-s3-admin.php:263
+#: includes/class-ct-media-s3-admin.php:321
 msgid "Secret key"
 msgstr ""
 
-#: includes/class-ct-media-s3-admin.php:265
+#: includes/class-ct-media-s3-admin.php:323
 msgid "Stored encrypted. Never shown again after saving."
 msgstr ""
 
-#: includes/class-ct-media-s3-admin.php:268
+#: includes/class-ct-media-s3-admin.php:326
 msgid "ACL"
 msgstr ""
 
-#: includes/class-ct-media-s3-admin.php:272
+#: includes/class-ct-media-s3-admin.php:330
 msgid "bucket default (no ACL header, e.g. Cloudflare R2)"
 msgstr ""
 
-#: includes/class-ct-media-s3-admin.php:278
+#: includes/class-ct-media-s3-admin.php:336
 msgid "Optional folder inside the bucket. Empty = same keys as wp-content/uploads (required when a CDN expects identical paths)."
 msgstr ""
 
-#: includes/class-ct-media-s3-admin.php:281
+#: includes/class-ct-media-s3-admin.php:339
 msgid "Options"
 msgstr ""
 
-#: includes/class-ct-media-s3-admin.php:283
+#: includes/class-ct-media-s3-admin.php:341
 msgid "Path-style endpoint (Linode, MinIO…)"
 msgstr ""
 
-#: includes/class-ct-media-s3-admin.php:284
+#: includes/class-ct-media-s3-admin.php:342
 msgid "Delete objects in this bucket when an attachment is deleted"
 msgstr ""
 
-#: includes/class-ct-media-s3-admin.php:292
+#: includes/class-ct-media-s3-admin.php:350
 msgid "Only these sites:"
 msgstr ""
 
-#: includes/class-ct-media-s3-admin.php:298
+#: includes/class-ct-media-s3-admin.php:356
 msgid "plugin not active on this site"
 msgstr ""
 
-#: includes/class-ct-media-s3-admin.php:303
+#: includes/class-ct-media-s3-admin.php:361
 msgid "The plugin must also be active on a site for its uploads to be copied."
 msgstr ""
 
-#: includes/class-ct-media-s3-admin.php:312
+#: includes/class-ct-media-s3-admin.php:370
 msgid "Test connection"
 msgstr ""
 
-#: includes/class-ct-media-s3-admin.php:313
+#: includes/class-ct-media-s3-admin.php:371
 msgid "Save bucket"
 msgstr ""
 
-#: includes/class-ct-media-s3-admin.php:314
+#: includes/class-ct-media-s3-admin.php:372
 msgid "Cancel"
 msgstr ""
 
-#: includes/class-ct-media-s3-admin.php:316
+#: includes/class-ct-media-s3-admin.php:374
 msgid "The test checks access to the bucket, writes a small file in .ct-media-s3-test/ and deletes it. Save is enabled only after a successful test."
 msgstr ""
 
-#: includes/class-ct-media-s3-admin.php:329
+#: includes/class-ct-media-s3-admin.php:387
 msgid "Permission denied."
 msgstr ""
 
-#: includes/class-ct-media-s3-admin.php:332
+#: includes/class-ct-media-s3-admin.php:390
 msgid "Security check failed. Reload the page."
 msgstr ""
 
-#: includes/class-ct-media-s3-admin.php:344
-#: includes/class-ct-media-s3-admin.php:379
-#: includes/class-ct-media-s3-admin.php:391
+#: includes/class-ct-media-s3-admin.php:402
+#: includes/class-ct-media-s3-admin.php:437
+#: includes/class-ct-media-s3-admin.php:449
 msgid "Bucket not found. Reload the page."
 msgstr ""
 
-#: includes/class-ct-media-s3-admin.php:369
+#: includes/class-ct-media-s3-admin.php:427
 msgid "Connection test failed, bucket not saved."
 msgstr ""
 
